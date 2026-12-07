@@ -33,16 +33,31 @@ fn main() -> Result<(), Box<dyn Error>> {
             HashMap::from([('r', 1), ('o', 2), ('y', 3), ('g', 4), ('b', 5), ('v', 6)]),
         ),
     ]);
+
     let mut current_color = 'r';
     let mut total_steps = 0;
+    let mut waypoint_counts =
+        HashMap::from([('r', 0), ('o', 0), ('y', 0), ('g', 0), ('b', 0), ('v', 0)]);
 
     for char in path.trim().chars() {
+        *waypoint_counts.entry(char).or_insert(0) += 1;
         let steps = waypoint_lookup[&current_color][&char];
         total_steps += steps;
         current_color = char;
     }
 
     println!("steps: {total_steps}");
+
+    // max steps
+    let mut max_steps: i32 = 0;
+    max_steps += waypoint_counts[&'r'] * 6;
+    max_steps += (waypoint_counts[&'v'] * 6) - 1;
+    max_steps += (waypoint_counts[&'b'] * 6) - 1;
+    max_steps += (waypoint_counts[&'g'] * 6) - 1;
+    max_steps += (waypoint_counts[&'y'] * 6) - 1;
+    max_steps += (waypoint_counts[&'o'] * 6) - 1;
+
+    println!("max possible steps: {max_steps}");
 
     Ok(())
 }
