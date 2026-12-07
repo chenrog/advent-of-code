@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use std::error::Error;
-use std::{array, fs};
+use std::fs;
 
 fn main() -> Result<(), Box<dyn Error>> {
     let contents = fs::read_to_string("src/bin/day01/input.txt")?;
@@ -27,25 +27,14 @@ fn main() -> Result<(), Box<dyn Error>> {
         *id_frequency.entry(id).or_insert(0) += 1;
     }
 
-    let mut most_frequent_ids: [(i32, i32); 3] = [(0, 0); 3];
-    for (id, frequency) in id_frequency {
-        if frequency > most_frequent_ids[0].1 {
-            most_frequent_ids[2] = most_frequent_ids[1];
-            most_frequent_ids[1] = most_frequent_ids[0];
-            most_frequent_ids[0] = (id, frequency);
-        } else if frequency > most_frequent_ids[1].1 {
-            most_frequent_ids[2] = most_frequent_ids[1];
-            most_frequent_ids[1] = (id, frequency);
-        } else if frequency > most_frequent_ids[2].1 {
-            most_frequent_ids[2] = (id, frequency);
-        }
-    }
+    let mut counts: Vec<(i32, i32)> = id_frequency.into_iter().collect();
+    counts.sort_by_key(|(_, count)| *count);
 
-    let result = most_frequent_ids
-        .iter()
-        .fold(1, |product, id_frequency| product * id_frequency.0);
+    let most_frequent_mult: i32 = counts.iter().rev().take(3).map(|(id, _)| *id).product();
+    println!("most frequent: {most_frequent_mult}");
 
-    print!("{result}");
+    let least_frequent_mult: i32 = counts.iter().take(3).map(|(id, _)| *id).product();
+    println!("least frequent: {least_frequent_mult}");
 
     Ok(())
 }
