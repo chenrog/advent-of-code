@@ -2,6 +2,10 @@ use std::error::Error;
 use std::fs;
 
 fn main() -> Result<(), Box<dyn Error>> {
+    part1()
+}
+
+fn part1() -> Result<(), Box<dyn Error>> {
     let input = fs::read_to_string("src/bin/day04/input.txt")?;
     let barcodes: Vec<&str> = input.lines().collect();
 
